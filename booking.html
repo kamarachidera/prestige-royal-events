@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book a Service | Prestige Royal Events & Protocol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  
+
+<script>
+  (function(){
+    emailjs.init("NRbzE9eT86F41yNHI");
+  })();
+</script>
+
+
+</head>
+<a href="https://wa.me/2349042768933" class="whatsapp-float" target="_blank">
+  💬
+</a>
+
+<body>
+
+<header>
+  <div class="logo">
+<a href="index.html">
+      <img src="images/trans logo.png" class="logo-img" alt="Prestige Royal Logo" >
+      </a>
+      <a href="index.html">PRESTIGE ROYAL</a>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="billing.html" class="book-btn" id="headerProceedBtn">Proceed to Consultation</a>
+  </nav>
+</header>
+
+<section class="booking-page reveal">
+  <h2 class="section-title">Book Your Experience</h2>
+
+  <p class="booking-intro">
+    Kindly provide your details below to begin your luxury event experience.  
+    Our team will review your request and guide you through the consultation process.
+  </p>
+
+
+
+<form class="booking-form" id="bookingForm">
+
+  <input type="text" name="name" placeholder="Full Name" required>
+  <input type="email" name="email" placeholder="Email Address" required>
+  <input type="tel" name="phone" placeholder="Phone Number" required>
+
+  <input type="text" name="event_type" placeholder="Type of Event (Wedding, Birthday, Brunch, Corporate…)" required>
+
+  <input type="date" name="event_date" required>
+
+  <textarea name="message" placeholder="Briefly describe your event vision and expectations..." rows="5"></textarea>
+
+  <button type="submit" id="submitBtn">Proceed to Consultation Booking</button>
+
+</form>
+
+<p id="successMsg" style="display:none; color:green; margin-top:20px;">
+  Booking submitted successfully. Please check your email.
+</p>
+
+
+
+</section>
+
+<footer>
+  © 2026 Prestige Royal Events & Protocol — All Rights Reserved
+</footer>
+
+<script src="scroll-ani.js"></script>
+
+<!-- EMAIL SENDING SCRIPT -->
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const form = this;
+
+  // Check all required fields
+  if (!form.checkValidity()) {
+    alert("Please kindly fill all fields before proceeding.");
+    return;
+  }
+
+  const submitBtn = document.getElementById("submitBtn");
+  submitBtn.innerText = "Sending...";
+  submitBtn.disabled = true;
+
+  emailjs.sendForm(
+    "service_h266zlu",        // your service ID
+    "template_vip6un5", // <-- REPLACE THIS WITH REAL ONE
+    form
+  ).then(function() {
+
+    alert("Thank you! Your consultation request has been sent successfully. Our team will contact you shortly.");
+
+    form.reset();
+
+    setTimeout(() => {
+      window.location.href = "billing.html";
+    }, 1200);
+
+  }, function(error) {
+
+    alert("Email failed to send. Please check your internet and try again.");
+    console.log("EMAIL ERROR:", error);
+
+    submitBtn.innerText = "Proceed to Consultation Booking";
+    submitBtn.disabled = false;
+
+  });
+
+});
+</script>
+
+<script>
+document.getElementById("headerProceedBtn").addEventListener("click", function(e) {
+  e.preventDefault();
+
+  const form = document.getElementById("bookingForm");
+
+  if (!form.checkValidity()) {
+    alert("Please kindly complete the booking form before proceeding to consultation.");
+    return;
+  }
+
+  // If form is filled but not submitted yet
+  alert("Please submit the booking form first. Our team needs your details before consultation.");
+});
+</script>
+
+
+</body>
+</html>
+
